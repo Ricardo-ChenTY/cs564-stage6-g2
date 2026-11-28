@@ -76,8 +76,7 @@ public:
                            const int length,  
                            const Datatype type, 
                            const char* filter, 
-                           const Operator op,
-                           const size_t stringLiteralLength = 0);
+                           const Operator op);
 
     const Status endScan(); // terminate the scan
     const Status markScan(); // save current position of scan
@@ -101,7 +100,6 @@ private:
     Datatype type;           // datatype of filter attribute
     const char* filter;      // comparison value of filter
     Operator op;             // comparison operator of filter
-    bool stringLiteralHasSuffix; // literal extends beyond the fixed-width field
 
      // The following variables are used to preserve the state
     // of the scan when the method markScan() is invoked.

@@ -2,7 +2,6 @@
 #include "query.h"
 
 #include <cstdlib>
-#include <cstring>
 
 const Status QU_Delete(const string &relation, const string &attrName,
                        const Operator op, const Datatype type,
@@ -40,8 +39,7 @@ const Status QU_Delete(const string &relation, const string &attrName,
             floatValue = static_cast<float>(std::atof(attrValue));
             filter = reinterpret_cast<const char *>(&floatValue);
         }
-        status = scan.startScan(column.attrOffset, column.attrLen, type, filter, op,
-                                type == STRING ? std::strlen(filter) : 0);
+        status = scan.startScan(column.attrOffset, column.attrLen, type, filter, op);
     }
     if (status != OK)
         return status;

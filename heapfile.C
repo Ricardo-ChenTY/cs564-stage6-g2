@@ -211,8 +211,7 @@ const Status HeapFileScan::startScan(const int offset_,
 				     const int length_,
 				     const Datatype type_, 
 				     const char* filter_,
-				     const Operator op_,
-				     const size_t stringLiteralLength)
+				     const Operator op_)
 {
     if (!filter_) {                        // no filtering requested
         filter = NULL;
@@ -233,7 +232,6 @@ const Status HeapFileScan::startScan(const int offset_,
     type = type_;
     filter = filter_;
     op = op_;
-    stringLiteralHasSuffix = type == STRING && stringLiteralLength > static_cast<size_t>(length);
 
     return OK;
 }
@@ -438,7 +436,7 @@ const bool HeapFileScan::matchRec(const Record & rec) const
         memcpy(&ifltr,
                filter,
                length);
-        diff = (iattr > ifltr) - (iattr < ifltr);
+        diff = iattr - ifltr;
         break;
 
     case FLOAT:
@@ -456,8 +454,6 @@ const bool HeapFileScan::matchRec(const Record & rec) const
         diff = strncmp((char *)rec.data + offset,
                        filter,
                        length);
-        if (diff == 0 && stringLiteralHasSuffix)
-            diff = -1;
         break;
     }
 

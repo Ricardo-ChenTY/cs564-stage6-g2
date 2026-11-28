@@ -39,8 +39,6 @@ all:		../parser.o
 
 y.tab.h:	parse.o
 
-interp.o nodes.o: y.tab.h
-
 parse.o:	parse.y
 		-rm -f y.tab.c
 		$(YACC) $(YFLAGS) $<

@@ -12,6 +12,4 @@ MiniRel runs selection, projection, insertion, and deletion on heap-file relatio
 
 ## Build and test
 
-From the repository root, run `make` to build `minirel`, `dbcreate`, and `dbdestroy`. The required course tests are `qu.1`, `qu.5`, and `qu.7`.
-
-Use the [testing handoff](TESTING.md) for a clean build, expected results, and instructions for running a single query file or the full suite.
+Follow the [testing handoff](TESTING.md) to build MiniRel from source. Run the required course cases with `./qutest 1 5 7`, or run `./qutest` for all 12 supplied query files.

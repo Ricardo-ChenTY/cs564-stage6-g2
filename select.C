@@ -74,8 +74,7 @@ const Status ScanSelect(const string &result, int projCnt,
         status = input.startScan(0, 0, STRING, NULL, EQ);
     else
         status = input.startScan(attrDesc->attrOffset, attrDesc->attrLen,
-                                 static_cast<Datatype>(attrDesc->attrType), filter, op,
-                                 attrDesc->attrType == STRING ? std::strlen(filter) : 0);
+                                 static_cast<Datatype>(attrDesc->attrType), filter, op);
     if (status != OK)
         return status;
 
