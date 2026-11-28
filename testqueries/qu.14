@@ -1,0 +1,18 @@
+/* A full CHAR field can sit immediately before a nonzero numeric byte. */
+create table readings (network char(4), id int, score real);
+insert into readings (score, id, network) values (0.0000004, 65, "ABCD");
+insert into readings (network, id, score) values ("ABCE", 66, 0.0);
+
+/* Expect "ABCD" 65 and "ABCE" 66, then only 65 for the small positive REAL. */
+select network, id from readings;
+select id from readings where score > 0.0;
+
+/* "ABCD" sorts before "ABCDE". Equality must match zero rows. */
+select id from readings where network = "ABCDE";
+select id from readings where network < "ABCDE";
+delete from readings where network = "ABCDE";
+select id from readings;
+
+/* Delete only 65 by its original REAL value. */
+delete from readings where score = 0.0000004;
+select id from readings;

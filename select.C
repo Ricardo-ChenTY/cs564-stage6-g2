@@ -36,6 +36,9 @@ const Status QU_Select(const string &result, int projCnt,
     Status status = attrCat->getInfo(attr->relName, attr->attrName, predicate);
     if (status != OK)
         return status;
+    if (attr->attrType != -1 && attr->attrType != predicate.attrType &&
+        !(attr->attrType == INTEGER && predicate.attrType == FLOAT))
+        return ATTRTYPEMISMATCH;
 
     // startScan keeps the filter pointer until ScanSelect finishes.
     int intValue;
@@ -71,7 +74,8 @@ const Status ScanSelect(const string &result, int projCnt,
         status = input.startScan(0, 0, STRING, NULL, EQ);
     else
         status = input.startScan(attrDesc->attrOffset, attrDesc->attrLen,
-                                 static_cast<Datatype>(attrDesc->attrType), filter, op);
+                                 static_cast<Datatype>(attrDesc->attrType), filter, op,
+                                 attrDesc->attrType == STRING ? std::strlen(filter) : 0);
     if (status != OK)
         return status;
 

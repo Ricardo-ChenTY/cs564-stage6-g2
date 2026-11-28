@@ -46,11 +46,15 @@ LIBS =		parser.o
 
 all:		minirel dbcreate dbdestroy
 
+$(OBJS) minirel.o dbcreate.o: heapfile.h
+
 minirel:	minirel.o $(OBJS) $(LIBS)
 		$(CXX) -o $@ $@.o $(OBJS) $(LIBS) $(LDFLAGS) -lm
 
-parser.o:
-		(cd parser; make)
+parser.o:	parser/interp.C parser/nodes.C parser/parse.y parser/scan.l \
+		parser/scanhelp.C parser/yywrap.c parser/parse.h parser/makefile heapfile.h
+		# The starter includes parser objects built for a different host.
+		$(MAKE) -B -C parser
 
 dbcreate:	dbcreate.o $(DBOBJS)
 		$(CXX) -o $@ $@.o $(DBOBJS) $(LDFLAGS) -lm

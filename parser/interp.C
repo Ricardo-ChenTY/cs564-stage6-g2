@@ -520,13 +520,12 @@ void interp(NODE *n)
       }
 	    
       temp2 = temp1->u.SELECT.selattr;
-/*      
-      // make sure attribute in qualification is from deletion rel
-      if (strcmp(n->u.DELETE.relname, temp2->u.QUALATTR.relname)) {
+      // An unqualified column belongs to the DELETE target.
+      if (temp2->u.QUALATTR.relname != NULL &&
+          strcmp(n->u.DELETE.relname, temp2->u.QUALATTR.relname) != 0) {
 	print_error("delete", E_INCOMPATIBLE);
 	break;
       }
-*/      
       // set up qualification
       attrname = temp2->u.QUALATTR.attrname;
       op = temp1->u.SELECT.op;
@@ -937,30 +936,27 @@ static int length_of(NODE *n)
 
 //
 // value_of: returns the value of a value node
-// The caller will get a fresh copy of the value, in string form.
-// We assume the caller will free() the memory pointed to by the
-// return value of this function.
+// The caller owns the returned character array.
 //
 
 static void *value_of(NODE *n)
 {
-  char *newvalue;
-  char value[255];
+  char number[64];
+  const char *value = number;
   
   switch(type_of(n)) {
   case INTEGER:
-    sprintf(value, "%d", n->u.VALUE.u.ival);
+    snprintf(number, sizeof(number), "%d", n->u.VALUE.u.ival);
     break;
   case FLOAT:
-    sprintf(value, "%f", n->u.VALUE.u.rval);
+    // Nine significant digits round-trip a MiniRel single-precision REAL.
+    snprintf(number, sizeof(number), "%.9g", n->u.VALUE.u.rval);
     break;
   case STRING:
-    sprintf(value, "%s", n->u.VALUE.u.sval);
+    value = n->u.VALUE.u.sval;
+    break;
   }
-  if (!(newvalue = new char [strlen(value)+1])) {
-    fprintf(stderr, "could not allocate memory\n");
-    exit(1);
-  }
+  char *newvalue = new char[strlen(value) + 1];
   strcpy(newvalue, value);
   return (void *)newvalue;
 }
