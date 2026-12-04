@@ -1,0 +1,17 @@
+GitHub Repository: https://github.com/Ricardo-ChenTY/cs564-stage6-g2
+
+Group: g2
+
+Group Members and Contributions
+
+Tianyi Chen
+Email: tchen523@wisc.edu
+Part A: SELECT and projection. Responsible for QU_Select and ScanSelect in select.C, including scans with and without a WHERE condition and writing projected columns to the result relation in the specified order.
+
+Hua Zhou
+Email: hzhou397@wisc.edu
+Part B: INSERT and submission materials. Responsible for QU_Insert in insert.C, placing values at their catalog-defined offsets and handling reordered and missing attributes. Organized the group contribution document and final submission package.
+
+Tianrui Shang
+Email: tshang7@wisc.edu
+Part C: DELETE and integration testing. Responsible for QU_Delete in delete.C, including conditional and unconditional deletion. Responsible for building the integrated project, running qu.1, qu.5, and qu.7, comparing results, and retesting after fixes.
