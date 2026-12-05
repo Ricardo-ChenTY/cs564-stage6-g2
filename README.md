@@ -6,7 +6,7 @@ MiniRel runs selection, projection, insertion, and deletion on heap-file relatio
 
 | Team member | Responsibility |
 | --- | --- |
-| Tianyi Chen | SELECT and projection |
+| Tianyi Chen | SELECT and Projection |
 | Hua Zhou | INSERT and Submission |
 | Tianrui Shang | DELETE and Testing |
 
