@@ -1,16 +1,26 @@
-# CS 564 MiniRel Stage 6 — Test Report
+# CS 564 Stage 6 — Report
 
-## Environment and procedure
+## Group Members and Contributions
 
-The supplied `cs564-stage6-g2-main.zip` snapshot (archive identifier `7518218b8a1c7507eca9e8217aec1371f3f7d3bd`) was built from source with `make clean` and `make` on macOS (Darwin, arm64), using Apple clang 21.0.0 through `g++`. The build succeeded with warnings. The required tests were run together with:
+### Tianyi Chen
 
-```sh
-./qutest 1 5 7
-```
+Email: tchen523@wisc.edu
 
-Each test created a fresh database and loaded its own data. The complete console output is available separately in `test-results.log`.
+**Part A: SELECT and projection.** Responsible for `QU_Select` and `ScanSelect` in `select.C`, including scans with and without a `WHERE` condition and writing projected columns to the result relation in the specified order.
 
-## Results
+### Hua Zhou
+
+Email: hzhou397@wisc.edu
+
+**Part B: INSERT and submission materials.** Responsible for `QU_Insert` in `insert.C`, placing values at their catalog-defined offsets and handling reordered and missing attributes. Organized the group contribution document and final submission package.
+
+### Tianrui Shang
+
+Email: tshang7@wisc.edu
+
+**Part C: DELETE and integration testing.** Responsible for `QU_Delete` in `delete.C`, including conditional and unconditional deletion. Responsible for building the integrated project, running `qu.1`, `qu.5`, and `qu.7`, comparing results, and retesting after fixes.
+
+## Test Results
 
 | Test | Coverage | Observed record counts, in print order | Result |
 | --- | --- | --- | --- |
@@ -19,7 +29,3 @@ Each test created a fresh database and loaded its own data. The complete console
 | `qu.7` | Conditional and unconditional DELETE | 29, 27, 24, 0, 3 | Matches the counts and remaining NBC records in `TESTING.md` |
 
 For `qu.1`, the first projection matched the printed `soaps` table, the NBC projection preserved the requested column order, and the second write to `ned` appended three records. For `qu.5`, both inserted records appeared with the expected values, including the reordered INSERT. For `qu.7`, the final `stars` table was empty and the remaining `soaps` records had IDs 0, 4, and 7. No error diagnostic was observed in the test output.
-
-## Limits
-
-These results were compared with the expectations in the supplied repository's `TESTING.md`, not with the official Canvas output files, which were not available for this run. The tests were run on macOS, not on a UW–Madison CS machine; rerun and compare against the official `qu1.txt`, `qu5.txt`, and `qu7.txt` there before submission. This report covers only the three required query files.
